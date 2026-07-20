@@ -1,0 +1,187 @@
+import {
+  Box,
+  Container,
+  Grid,
+  Typography,
+  Card,
+  CardContent,
+  CardActions,
+  Button,
+  Chip,
+  Stack,
+} from '@mui/material';
+import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import { motion } from 'framer-motion';
+import { useTheme } from '@mui/material/styles';
+
+const PROJECTS = [
+  {
+    title: 'Real-Time Trade Blotter — OMS',
+    description:
+      'Production-grade Order Management System UI with live SSE streaming, AG Grid with custom cell renderers, Redux Toolkit state management, and Spring Boot microservices API.',
+    tech: [
+      'React 19',
+      'AG Grid',
+      'Redux Toolkit',
+      'MUI v6',
+      'SSE/EventSource',
+      'Spring Boot',
+      'PostgreSQL',
+      'Docker',
+    ],
+    liveUrl: 'https://trade-blotter-siva.vercel.app',
+    githubUrl: 'https://github.com/siva0820/trade-blotter',
+    highlight: true,
+    badge: 'Featured — Fintech / OMS',
+  },
+];
+
+function ProjectActions({ project }) {
+  return (
+    <CardActions sx={{ px: 0, pt: 2 }}>
+      <Button
+        variant="contained"
+        size="small"
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        endIcon={<LaunchRoundedIcon />}
+      >
+        Live Demo
+      </Button>
+      <Button
+        variant="outlined"
+        size="small"
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        endIcon={<GitHubIcon />}
+      >
+        GitHub
+      </Button>
+    </CardActions>
+  );
+}
+
+function FeaturedProjectCard({ project, index }) {
+  const theme = useTheme();
+
+  return (
+    <Card
+      component={motion.div}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      whileHover={{ scale: 1.01, boxShadow: theme.shadows[8] }}
+      variant="outlined"
+      sx={{
+        borderTop: `4px solid ${theme.palette.primary.main}`,
+        p: { xs: 1, md: 2 },
+      }}
+    >
+      <CardContent>
+        <Chip
+          icon={<StarRoundedIcon />}
+          label={project.badge}
+          color="primary"
+          size="small"
+          sx={{ mb: 2, fontWeight: 700 }}
+        />
+        <Typography variant="h5" fontWeight={800} gutterBottom>
+          {project.title}
+        </Typography>
+        <Typography
+          variant="body1"
+          color="text.secondary"
+          sx={{ mb: 3, lineHeight: 1.8, maxWidth: 720 }}
+        >
+          {project.description}
+        </Typography>
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 1 }}>
+          {project.tech.map((tag) => (
+            <Chip key={tag} label={tag} size="small" variant="outlined" />
+          ))}
+        </Stack>
+        <ProjectActions project={project} />
+      </CardContent>
+    </Card>
+  );
+}
+
+function ProjectCard({ project, index }) {
+  const theme = useTheme();
+
+  return (
+    <Card
+      component={motion.div}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
+      whileHover={{ scale: 1.02, boxShadow: theme.shadows[8] }}
+      variant="outlined"
+      sx={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+        <Typography variant="h6" fontWeight={700} gutterBottom>
+          {project.title}
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.7 }}>
+          {project.description}
+        </Typography>
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 1, mt: 'auto' }}>
+          {project.tech.map((tag) => (
+            <Chip key={tag} label={tag} size="small" variant="outlined" />
+          ))}
+        </Stack>
+        <ProjectActions project={project} />
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function Projects() {
+  const featuredProjects = PROJECTS.filter((p) => p.highlight);
+  const otherProjects = PROJECTS.filter((p) => !p.highlight);
+
+  return (
+    <Box id="projects" sx={{ py: { xs: 8, md: 12 }, bgcolor: 'background.paper' }}>
+      <Container maxWidth="lg">
+        <Box textAlign="center" sx={{ mb: 6 }}>
+          <Typography variant="overline" color="primary" fontWeight={700}>
+            Portfolio
+          </Typography>
+          <Typography variant="h3" fontWeight={800}>
+            Featured Projects
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560, mx: 'auto', mt: 1 }}>
+            A selection of projects I've designed, built, and shipped.
+          </Typography>
+        </Box>
+
+        <Stack spacing={4} sx={{ mb: otherProjects.length ? 4 : 0 }}>
+          {featuredProjects.map((project, i) => (
+            <FeaturedProjectCard key={project.title} project={project} index={i} />
+          ))}
+        </Stack>
+
+        {otherProjects.length > 0 && (
+          <Grid container spacing={4}>
+            {otherProjects.map((project, i) => (
+              <Grid item xs={12} sm={6} md={4} key={project.title}>
+                <ProjectCard project={project} index={i} />
+              </Grid>
+            ))}
+          </Grid>
+        )}
+      </Container>
+    </Box>
+  );
+}
