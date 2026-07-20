@@ -3,7 +3,7 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
 const SOCIALS = [
-  { icon: LinkedInIcon, label: 'LinkedIn', href: 'https://linkedin.com/in/siva0820' },
+  { icon: LinkedInIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/in/siva-nagendra-reddy-70800a177/' },
   { icon: GitHubIcon, label: 'GitHub', href: 'https://github.com/siva0820' },
 ];
 
