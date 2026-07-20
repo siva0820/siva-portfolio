@@ -1,15 +1,15 @@
 import { Box, Container, Grid, Typography, Paper, Stack } from '@mui/material';
 import WorkHistoryOutlinedIcon from '@mui/icons-material/WorkHistoryOutlined';
-import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
-import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
-import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
+import SpeedOutlinedIcon from '@mui/icons-material/SpeedOutlined';
+import TableRowsOutlinedIcon from '@mui/icons-material/TableRowsOutlined';
+import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
 import { motion } from 'framer-motion';
 
 const STATS = [
-  { icon: WorkHistoryOutlinedIcon, label: 'Years Experience', value: '3+' },
-  { icon: RocketLaunchOutlinedIcon, label: 'Projects Shipped', value: '20+' },
-  { icon: EmojiEventsOutlinedIcon, label: 'Hackathons Won', value: '4' },
-  { icon: GroupsOutlinedIcon, label: 'Happy Clients', value: '15+' },
+  { icon: WorkHistoryOutlinedIcon, label: 'Years Experience', value: '12+' },
+  { icon: SpeedOutlinedIcon, label: 'Performance Gain (AG Grid)', value: '400%' },
+  { icon: TableRowsOutlinedIcon, label: 'Rows Optimized', value: '30K+' },
+  { icon: VerifiedOutlinedIcon, label: 'Test Coverage', value: '80%+' },
 ];
 
 export default function About() {
@@ -32,14 +32,21 @@ export default function About() {
                 Turning ideas into reliable software
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ mb: 2, lineHeight: 1.8 }}>
-                I'm a full-stack developer who enjoys the entire lifecycle of building
-                products — from sketching UI flows to designing APIs and shipping to
-                production. I care deeply about clean architecture, performance, and
-                creating interfaces that feel effortless to use.
+                I'm a Senior Frontend Developer with 12 years of experience designing
+                and building large-scale, data-intensive web applications across asset
+                management and healthcare. I specialize in React 19, Next.js,
+                TypeScript, and Redux Toolkit, with deep expertise architecting
+                real-time UIs using Server-Sent Events and WebSockets, and
+                high-performance data grids (AG Grid Enterprise) handling 30,000+ row
+                datasets.
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8 }}>
-                Outside of work, I contribute to open-source projects, explore new
-                frameworks, and mentor upcoming developers in my community.
+                I build reusable component libraries and design systems with Material
+                UI and Storybook, backed by strong testing practices (Jest, RTL,
+                Cypress), and integrate AI tooling like GitHub Copilot and the
+                Anthropic Claude API to accelerate delivery. I enjoy owning complex UI
+                features end-to-end, mentoring engineers, and driving frontend
+                architecture decisions in Agile teams.
               </Typography>
             </Box>
           </Grid>

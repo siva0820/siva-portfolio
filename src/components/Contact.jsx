@@ -1,12 +1,19 @@
-import { Box, Container, Typography, Button, Stack, IconButton, Paper } from '@mui/material';
+import { Box, Container, Typography, Button, Stack, IconButton, Paper, Chip } from '@mui/material';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
+import LaptopMacRoundedIcon from '@mui/icons-material/LaptopMacRounded';
 import { motion } from 'framer-motion';
 
 const SOCIALS = [
   { icon: LinkedInIcon, label: 'LinkedIn', href: 'https://linkedin.com/in/siva0820' },
   { icon: GitHubIcon, label: 'GitHub', href: 'https://github.com/siva0820' },
+];
+
+const AVAILABILITY = [
+  { icon: FlightTakeoffRoundedIcon, label: 'Open to Relocation' },
+  { icon: LaptopMacRoundedIcon, label: 'Onsite / Hybrid / Remote' },
 ];
 
 const EMAIL = 'sivanagendra0820@gmail.com';
@@ -37,11 +44,26 @@ export default function Contact() {
           <Typography
             variant="body1"
             color="text.secondary"
-            sx={{ maxWidth: 480, mx: 'auto', mb: 4 }}
+            sx={{ maxWidth: 480, mx: 'auto', mb: 2 }}
           >
             Open to senior frontend / full-stack roles in fintech and
             enterprise domains
           </Typography>
+
+          <Stack direction="row" spacing={1.5} justifyContent="center" flexWrap="wrap" useFlexGap sx={{ mb: 4 }}>
+            {AVAILABILITY.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Chip
+                  key={item.label}
+                  icon={<Icon />}
+                  label={item.label}
+                  variant="outlined"
+                  sx={{ fontWeight: 600 }}
+                />
+              );
+            })}
+          </Stack>
 
           <Button
             variant="contained"

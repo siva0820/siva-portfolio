@@ -5,33 +5,47 @@ import { styled } from '@mui/material/styles';
 const SKILL_CATEGORIES = [
   {
     title: 'Frontend',
-    level: 95,
-    skills: ['React 19', 'Next.js', 'TypeScript', 'Redux Toolkit', 'MUI', 'AG Grid'],
+    level: 96,
+    skills: [
+      'React 19',
+      'Next.js',
+      'TypeScript',
+      'Redux Toolkit',
+      'Material UI 7',
+      'AG Grid Enterprise',
+      'Highcharts',
+      'React Hook Form',
+    ],
   },
   {
-    title: 'Real-Time',
-    level: 90,
-    skills: ['SSE', 'WebSockets', 'Apache Kafka', 'Redis'],
+    title: 'Real-Time & Data',
+    level: 92,
+    skills: ['SSE / EventSource', 'WebSockets', 'Apache Kafka', 'Redis', 'Reselect'],
   },
   {
     title: 'Backend',
-    level: 80,
-    skills: ['Java 21', 'Spring Boot', 'Node.js', 'NestJS'],
+    level: 82,
+    skills: ['Java 21', 'Spring Boot 3.x', 'Spring Security', 'Node.js', 'Express.js', 'NestJS'],
   },
   {
-    title: 'Testing',
+    title: 'Databases',
+    level: 78,
+    skills: ['PostgreSQL', 'Oracle', 'MySQL', 'MongoDB'],
+  },
+  {
+    title: 'Testing & Quality',
     level: 85,
-    skills: ['Jest', 'RTL', 'Cypress', 'JUnit', 'Mockito'],
+    skills: ['Jest', 'React Testing Library', 'Cypress', 'Selenium', 'JUnit', 'Mockito', 'SonarQube'],
   },
   {
-    title: 'DevOps',
-    level: 70,
-    skills: ['Docker', 'Kubernetes', 'AWS', 'Azure', 'CI/CD'],
+    title: 'Build & DevOps',
+    level: 72,
+    skills: ['Webpack', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'CI/CD'],
   },
   {
     title: 'AI Tools',
-    level: 85,
-    skills: ['GitHub Copilot', 'Claude API', 'GPT'],
+    level: 88,
+    skills: ['GitHub Copilot', 'Claude (Sonnet & Haiku)', 'GPT Codex-Max', 'JWT / OAuth2'],
   },
 ];
 

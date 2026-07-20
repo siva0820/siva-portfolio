@@ -7,7 +7,11 @@ import { motion } from 'framer-motion';
 import { useTheme } from '@mui/material/styles';
 import resumePdf from '../assets/resume.pdf';
 
-const ROLES = ['Senior React Engineer', 'Full-Stack Developer', 'OMS / Fintech Specialist'];
+const ROLES = [
+  'Senior Frontend Developer',
+  'React 19 · Next.js · TypeScript',
+  'OMS / Fintech Specialist',
+];
 
 const TYPE_SPEED = 70;
 const DELETE_SPEED = 40;
@@ -138,13 +142,13 @@ export default function Hero() {
               sx={{
                 width: 120,
                 height: 120,
-                fontSize: 42,
+                fontSize: 36,
                 fontWeight: 700,
                 bgcolor: 'primary.main',
                 boxShadow: `0 0 0 6px ${theme.palette.mode === 'dark' ? 'rgba(96,165,250,0.15)' : 'rgba(26,86,160,0.1)'}`,
               }}
             >
-              SN
+              SNR
             </Avatar>
           </Box>
 
@@ -154,7 +158,7 @@ export default function Hero() {
             variant="h2"
             sx={{ fontWeight: 800, letterSpacing: -1 }}
           >
-            Hi, I'm Siva Nagendra
+            Hi, I'm Siva Nagendra Reddy
           </Typography>
 
           <Typography
@@ -210,7 +214,7 @@ export default function Hero() {
               variant="outlined"
               size="large"
               href={resumePdf}
-              download="Siva-Nagendra-Resume.pdf"
+              download="Siva-Nagendra-Reddy-Resume.pdf"
               endIcon={<DownloadRoundedIcon />}
             >
               Download Resume

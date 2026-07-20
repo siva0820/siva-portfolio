@@ -1,12 +1,10 @@
 import { Box, Container, Typography, Stack, IconButton } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/Twitter';
 
 const SOCIALS = [
-  { icon: GitHubIcon, label: 'GitHub', href: 'https://github.com' },
-  { icon: LinkedInIcon, label: 'LinkedIn', href: 'https://linkedin.com' },
-  { icon: TwitterIcon, label: 'Twitter', href: 'https://twitter.com' },
+  { icon: LinkedInIcon, label: 'LinkedIn', href: 'https://linkedin.com/in/siva0820' },
+  { icon: GitHubIcon, label: 'GitHub', href: 'https://github.com/siva0820' },
 ];
 
 export default function Footer() {
@@ -27,7 +25,7 @@ export default function Footer() {
           spacing={2}
         >
           <Typography variant="body2" color="text.secondary">
-            © {new Date().getFullYear()} Siva Nagendra. All rights reserved.
+            © {new Date().getFullYear()} Siva Nagendra Reddy. All rights reserved.
           </Typography>
 
           <Stack direction="row" spacing={1}>

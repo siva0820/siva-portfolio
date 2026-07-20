@@ -76,7 +76,7 @@ export default function Navbar({ mode, onToggleMode }) {
             }}
             onClick={() => scrollToSection('#top')}
           >
-            Siva Nagendra
+            Siva Nagendra Reddy
           </Typography>
 
           <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>

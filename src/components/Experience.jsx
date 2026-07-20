@@ -7,14 +7,17 @@ import { motion } from 'framer-motion';
 const EXPERIENCE = [
   {
     company: 'Lord Abbett & Co. LLC',
-    role: 'Senior React Full-Stack Developer',
+    role: 'Senior Software Engineer (Sr. React Full-Stack Developer)',
     period: 'Jan 2021 – Present',
     type: 'current',
     highlights: [
-      'Built real-time Trade Blotter with AG Grid Enterprise + SSE',
-      'Optimized 30,000+ row datasets — 400% performance improvement',
-      'Reduced Redux boilerplate ~50% via Redux Toolkit migration',
-      'Embedded Anthropic Claude API for AI-driven form assistance',
+      'Led frontend development of a next-gen order management platform (React 19 / TypeScript) used by hundreds of internal users daily',
+      'Built a real-time Trade Blotter with AG Grid Enterprise + SSE — millisecond update latency across 10,000+ daily live events',
+      'Optimized AG Grid for 30,000+ row datasets via virtual scrolling, memoization, and custom rendering — 400% performance improvement',
+      'Migrated legacy Redux to Redux Toolkit, cutting boilerplate ~50%, plus memoized selectors (Reselect) for derived state',
+      'Embedded the Anthropic Claude Sonnet API for AI-driven form pre-fill and recommendation logic',
+      'Improved bundle size ~35% via code splitting and Webpack optimization; maintained 80%+ test coverage (Jest, RTL, JUnit, Mockito)',
+      'Mentored engineers and led code reviews focused on TypeScript type safety and React performance',
     ],
   },
   {
@@ -23,8 +26,11 @@ const EXPERIENCE = [
     period: 'Apr 2014 – Dec 2020',
     type: 'past',
     highlights: [
-      'Provider search UI supporting millions of enrolled members',
-      'CRM modernization with React + Redux-Saga + Next.js SSR',
+      'Built reusable provider search UI (location, specialty, availability) supporting millions of enrolled members',
+      'Led modernization of a legacy CRM Help Desk to React, Redux-Saga, and Next.js SSR with shared component libraries',
+      'Built REST microservices with NestJS/Express.js/MongoDB and Spring Boot/Hibernate/MySQL; integrated Azure App Service and APIM',
+      'Contributed to drug pricing and pharmacy help desk platforms; managed production deployments and stakeholder validation',
+      'Organized internal technical sessions on React patterns and frontend coding standards',
     ],
   },
   {

@@ -36,31 +36,57 @@ const PROJECTS = [
     highlight: true,
     badge: 'Featured — Fintech / OMS',
   },
+  {
+    title: 'CRM Help Desk Modernization',
+    description:
+      'Modernized a legacy CRM Help Desk into a React-based application for Optum / UHG — shared component libraries, Redux-Saga async state management, and Next.js SSR for CMS content.',
+    tech: ['React', 'Redux-Saga', 'Next.js', 'Storybook', 'NestJS', 'Spring Boot', 'MongoDB', 'Azure'],
+    company: 'Optum / UnitedHealth Group',
+  },
+  {
+    title: 'Provider Search Experience',
+    description:
+      'Reusable provider search UI enabling members to search by location, specialty, and appointment availability, backed by Spring Boot microservices — supporting millions of enrolled members.',
+    tech: ['React', 'Redux Toolkit', 'Material UI', 'TypeScript', 'Spring Boot', 'Microservices'],
+    company: 'Optum / UnitedHealth Group',
+  },
 ];
 
 function ProjectActions({ project }) {
+  if (!project.liveUrl && !project.githubUrl) {
+    return (
+      <CardActions sx={{ px: 0, pt: 2 }}>
+        <Chip label={`Enterprise project — ${project.company}`} size="small" variant="outlined" />
+      </CardActions>
+    );
+  }
+
   return (
     <CardActions sx={{ px: 0, pt: 2 }}>
-      <Button
-        variant="contained"
-        size="small"
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        endIcon={<LaunchRoundedIcon />}
-      >
-        Live Demo
-      </Button>
-      <Button
-        variant="outlined"
-        size="small"
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        endIcon={<GitHubIcon />}
-      >
-        GitHub
-      </Button>
+      {project.liveUrl && (
+        <Button
+          variant="contained"
+          size="small"
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          endIcon={<LaunchRoundedIcon />}
+        >
+          Live Demo
+        </Button>
+      )}
+      {project.githubUrl && (
+        <Button
+          variant="outlined"
+          size="small"
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          endIcon={<GitHubIcon />}
+        >
+          GitHub
+        </Button>
+      )}
     </CardActions>
   );
 }
