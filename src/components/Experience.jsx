@@ -34,8 +34,8 @@ const EXPERIENCE = [
     ],
   },
   {
-    company: 'JNTU Kakinada',
-    role: 'B.Tech — Computer Science & Engineering',
+    company: 'JNTU Kakinada, India',
+    role: 'Bachelor of Technology — Computer Science & Engineering',
     period: '2013',
     type: 'education',
   },

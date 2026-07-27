@@ -13,14 +13,13 @@ const SKILL_CATEGORIES = [
       'Redux Toolkit',
       'Material UI 7',
       'AG Grid Enterprise',
-      'Highcharts',
       'React Hook Form',
     ],
   },
   {
     title: 'Real-Time & Data',
     level: 92,
-    skills: ['SSE / EventSource', 'WebSockets', 'Apache Kafka', 'Redis', 'Reselect'],
+    skills: ['SSE / EventSource', 'WebSockets', 'Apache Kafka', 'Redis'],
   },
   {
     title: 'Backend',
@@ -45,7 +44,7 @@ const SKILL_CATEGORIES = [
   {
     title: 'AI Tools',
     level: 88,
-    skills: ['GitHub Copilot', 'Claude (Sonnet & Haiku)', 'GPT Codex-Max', 'JWT / OAuth2'],
+    skills: ['GitHub Copilot', 'Claude (Sonnet & Haiku)', 'GPT Codex-Max', 'JWT'],
   },
 ];
 
