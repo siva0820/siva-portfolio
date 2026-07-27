@@ -1,15 +1,17 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider, CssBaseline } from '@mui/material';
+import { MotionConfig } from 'framer-motion';
 import { getTheme } from './theme/theme';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+
+const About = lazy(() => import('./components/About'));
+const Projects = lazy(() => import('./components/Projects'));
+const Skills = lazy(() => import('./components/Skills'));
+const Experience = lazy(() => import('./components/Experience'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
 
 const STORAGE_KEY = 'siva-portfolio-color-mode';
 
@@ -17,11 +19,13 @@ function Home() {
   return (
     <>
       <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Contact />
+      <Suspense fallback={null}>
+        <About />
+        <Projects />
+        <Skills />
+        <Experience />
+        <Contact />
+      </Suspense>
     </>
   );
 }
@@ -43,13 +47,17 @@ export default function App() {
 
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Navbar mode={mode} onToggleMode={toggleMode} />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-      <Footer />
+      <MotionConfig reducedMotion="user">
+        <CssBaseline />
+        <Navbar mode={mode} onToggleMode={toggleMode} />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

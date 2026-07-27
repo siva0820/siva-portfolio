@@ -21,6 +21,14 @@ const PROJECTS = [
     title: 'Real-Time Trade Blotter — OMS',
     description:
       'Production-grade Order Management System UI with live SSE streaming, AG Grid with custom cell renderers, Redux Toolkit state management, and Spring Boot microservices API.',
+    caseStudy: {
+      problem:
+        'Trading desks need to monitor thousands of live orders without lag or manual refreshing — most in-house grids either poll constantly (wasting bandwidth, causing UI jank) or fall over once row counts climb into the tens of thousands.',
+      approach:
+        'Streams updates via Server-Sent Events instead of polling, backed by a Spring Boot microservice. Uses AG Grid Enterprise with virtual scrolling and custom cell renderers for row-level state highlighting, plus Redux Toolkit with memoized selectors so the whole grid never re-renders on every tick.',
+      outcome:
+        'Millisecond-latency live updates with zero polling overhead, smooth rendering of 30,000+ row datasets, and the same real-time architecture patterns (SSE, virtualized grids, normalized state) used in production OMS platforms.',
+    },
     tech: [
       'React 19',
       'AG Grid',
@@ -119,13 +127,44 @@ function FeaturedProjectCard({ project, index }) {
         <Typography variant="h5" fontWeight={800} gutterBottom>
           {project.title}
         </Typography>
-        <Typography
-          variant="body1"
-          color="text.secondary"
-          sx={{ mb: 3, lineHeight: 1.8, maxWidth: 720 }}
-        >
-          {project.description}
-        </Typography>
+
+        {project.caseStudy ? (
+          <Stack spacing={2} sx={{ mb: 3, maxWidth: 760 }}>
+            <Box>
+              <Typography variant="overline" color="primary" fontWeight={700} sx={{ lineHeight: 1.6 }}>
+                Problem
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
+                {project.caseStudy.problem}
+              </Typography>
+            </Box>
+            <Box>
+              <Typography variant="overline" color="primary" fontWeight={700} sx={{ lineHeight: 1.6 }}>
+                Approach
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
+                {project.caseStudy.approach}
+              </Typography>
+            </Box>
+            <Box>
+              <Typography variant="overline" color="primary" fontWeight={700} sx={{ lineHeight: 1.6 }}>
+                Outcome
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
+                {project.caseStudy.outcome}
+              </Typography>
+            </Box>
+          </Stack>
+        ) : (
+          <Typography
+            variant="body1"
+            color="text.secondary"
+            sx={{ mb: 3, lineHeight: 1.8, maxWidth: 720 }}
+          >
+            {project.description}
+          </Typography>
+        )}
+
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 1 }}>
           {project.tech.map((tag) => (
             <Chip key={tag} label={tag} size="small" variant="outlined" />

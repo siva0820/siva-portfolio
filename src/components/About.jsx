@@ -29,7 +29,7 @@ export default function About() {
                 About Me
               </Typography>
               <Typography variant="h3" fontWeight={800} sx={{ mb: 3 }}>
-                Turning ideas into reliable software
+                12 years shipping mission-critical fintech &amp; healthcare UIs
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ mb: 2, lineHeight: 1.8 }}>
                 I'm a Senior Frontend Developer with 12 years of experience designing
