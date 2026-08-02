@@ -7,8 +7,8 @@ import { motion } from 'framer-motion';
 
 const STATS = [
   { icon: WorkHistoryOutlinedIcon, label: 'Years Experience', value: '12+' },
-  { icon: SpeedOutlinedIcon, label: 'Performance Gain (AG Grid)', value: '400%' },
-  { icon: TableRowsOutlinedIcon, label: 'Rows Optimized', value: '30K+' },
+  { icon: SpeedOutlinedIcon, label: 'AG Grid Optimization', value: 'High-Volume' },
+  { icon: TableRowsOutlinedIcon, label: 'Order Workflows', value: 'Real-Time' },
   { icon: VerifiedOutlinedIcon, label: 'Test Coverage', value: '80%+' },
 ];
 
@@ -37,8 +37,7 @@ export default function About() {
                 management and healthcare. I specialize in React 19, Next.js,
                 TypeScript, and Redux Toolkit, with deep expertise architecting
                 real-time UIs using Server-Sent Events and WebSockets, and
-                high-performance data grids (AG Grid Enterprise) handling 30,000+ row
-                datasets.
+                high-performance data grids with AG Grid Enterprise.
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8 }}>
                 I build reusable component libraries and design systems with Material

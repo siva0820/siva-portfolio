@@ -13,7 +13,7 @@ const EXPERIENCE = [
     highlights: [
       'Led frontend development of a next-gen order management platform (React 19 / TypeScript) used by hundreds of internal users daily',
       'Built a real-time Trade Blotter with AG Grid Enterprise + SSE — millisecond update latency across 10,000+ daily live events',
-      'Optimized AG Grid for 30,000+ row datasets via virtual scrolling, memoization, and custom rendering — 400% performance improvement',
+      'Improved responsiveness for high-volume AG Grid workflows through virtualization, memoized selectors, and optimized cell rendering',
       'Migrated legacy Redux to Redux Toolkit, cutting boilerplate ~50%, plus memoized selectors (Reselect) for derived state',
       'Embedded the Anthropic Claude Sonnet API for AI-driven form pre-fill and recommendation logic',
       'Improved bundle size ~35% via code splitting and Webpack optimization; maintained 80%+ test coverage (Jest, RTL, JUnit, Mockito)',
@@ -95,10 +95,10 @@ export default function Experience() {
             Career
           </Typography>
           <Typography variant="h3" fontWeight={800}>
-            Experience
+            Enterprise delivery and technical leadership
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560, mx: 'auto', mt: 1 }}>
-            My professional journey so far.
+            Building mission-critical products, improving engineering systems, and helping teams ship with confidence.
           </Typography>
         </Box>
 

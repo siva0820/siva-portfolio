@@ -21,9 +21,9 @@ function Home() {
       <Hero />
       <Suspense fallback={null}>
         <About />
+        <Experience />
         <Projects />
         <Skills />
-        <Experience />
         <Contact />
       </Suspense>
     </>

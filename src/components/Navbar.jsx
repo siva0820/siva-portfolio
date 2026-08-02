@@ -17,13 +17,14 @@ import {
 import MenuIcon from '@mui/icons-material/Menu';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
 import { motion } from 'framer-motion';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Selected Work', href: '#projects' },
+  { label: 'Expertise', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -67,6 +68,8 @@ export default function Navbar({ mode, onToggleMode }) {
             variant="h6"
             sx={{
               flexGrow: 1,
+              display: 'flex',
+              alignItems: 'center',
               fontWeight: 800,
               letterSpacing: -0.5,
               cursor: 'pointer',
@@ -76,6 +79,15 @@ export default function Navbar({ mode, onToggleMode }) {
             }}
             onClick={() => scrollToSection('#top')}
           >
+            <HomeRoundedIcon
+              aria-hidden="true"
+              sx={{
+                mr: 0.75,
+                fontSize: 22,
+                color: 'primary.main',
+                WebkitTextFillColor: theme.palette.primary.main,
+              }}
+            />
             Siva Nagendra Reddy
           </Typography>
 

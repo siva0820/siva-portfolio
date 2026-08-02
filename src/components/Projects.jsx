@@ -9,10 +9,15 @@ import {
   Button,
   Chip,
   Stack,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Divider,
 } from '@mui/material';
 import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import { motion } from 'framer-motion';
 import { useTheme } from '@mui/material/styles';
 
@@ -20,14 +25,14 @@ const PROJECTS = [
   {
     title: 'Real-Time Trade Blotter — OMS',
     description:
-      'Production-grade Order Management System UI with live SSE streaming, AG Grid with custom cell renderers, Redux Toolkit state management, and Spring Boot microservices API.',
+      'Independently designed and built to demonstrate production-inspired OMS patterns with representative static data, live SSE streaming, normalized state, and interactive grid workflows.',
     caseStudy: {
       problem:
-        'Trading desks need to monitor thousands of live orders without lag or manual refreshing — most in-house grids either poll constantly (wasting bandwidth, causing UI jank) or fall over once row counts climb into the tens of thousands.',
+        'Trading desks need to monitor changing orders without lag or manual refreshing. Polling-based interfaces waste bandwidth and can create unnecessary UI work as updates arrive.',
       approach:
         'Streams updates via Server-Sent Events instead of polling, backed by a Spring Boot microservice. Uses AG Grid Enterprise with virtual scrolling and custom cell renderers for row-level state highlighting, plus Redux Toolkit with memoized selectors so the whole grid never re-renders on every tick.',
       outcome:
-        'Millisecond-latency live updates with zero polling overhead, smooth rendering of 30,000+ row datasets, and the same real-time architecture patterns (SSE, virtualized grids, normalized state) used in production OMS platforms.',
+        'A focused demonstration of incremental live updates using SSE and normalized-state patterns applied in enterprise OMS work. The public project currently uses a small representative static dataset rather than a performance benchmark.',
     },
     tech: [
       'React 19',
@@ -42,7 +47,28 @@ const PROJECTS = [
     liveUrl: 'https://trade-blotter-siva.vercel.app',
     githubUrl: 'https://github.com/siva0820/trade-blotter',
     highlight: true,
-    badge: 'Featured — Fintech / OMS',
+    badge: 'Personal Project · Production-Inspired OMS',
+    proof: [
+      { value: 'Static', label: 'Representative order data' },
+      { value: 'SSE', label: 'Incremental live updates' },
+      { value: '0', label: 'Polling required' },
+    ],
+  },
+  {
+    title: 'Next-Generation Order Management Platform',
+    description:
+      'Leading frontend delivery for a mission-critical asset-management platform, including real-time order workflows, high-volume AG Grid experiences, reusable UI architecture, and AI-assisted form capabilities.',
+    tech: [
+      'React 19',
+      'TypeScript',
+      'Redux Toolkit',
+      'AG Grid Enterprise',
+      'SSE',
+      'Spring Boot',
+      'Claude API',
+      'Jest / RTL',
+    ],
+    company: 'Lord Abbett & Co. LLC',
   },
   {
     title: 'CRM Help Desk Modernization',
@@ -109,69 +135,54 @@ function FeaturedProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ scale: 1.01, boxShadow: theme.shadows[8] }}
       variant="outlined"
       sx={{
         borderTop: `4px solid ${theme.palette.primary.main}`,
-        p: { xs: 1, md: 2 },
+        overflow: 'hidden',
       }}
     >
-      <CardContent>
-        <Chip
-          icon={<StarRoundedIcon />}
-          label={project.badge}
-          color="primary"
-          size="small"
-          sx={{ mb: 2, fontWeight: 700 }}
-        />
-        <Typography variant="h5" fontWeight={800} gutterBottom>
-          {project.title}
-        </Typography>
-
-        {project.caseStudy ? (
-          <Stack spacing={2} sx={{ mb: 3, maxWidth: 760 }}>
-            <Box>
-              <Typography variant="overline" color="primary" fontWeight={700} sx={{ lineHeight: 1.6 }}>
-                Problem
+      <CardContent sx={{ p: { xs: 2.5, md: 3 }, '&:last-child': { pb: 0 } }}>
+        <Grid container spacing={{ xs: 3, md: 5 }} alignItems="center">
+          <Grid item xs={12} md={7}>
+            <Chip icon={<StarRoundedIcon />} label={project.badge} color="primary" size="small" sx={{ mb: 1.5, fontWeight: 700 }} />
+            <Typography variant="h4" fontWeight={800} gutterBottom>{project.title}</Typography>
+            <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7, maxWidth: 700 }}>{project.description}</Typography>
+            <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap sx={{ mt: 2 }}>
+              {project.tech.map((tag) => <Chip key={tag} label={tag} size="small" variant="outlined" />)}
+            </Stack>
+            <ProjectActions project={project} />
+          </Grid>
+          <Grid item xs={12} md={5}>
+            <Stack spacing={1.25}>
+              {project.proof.map((item) => (
+                <Box key={item.label} sx={{ display: 'flex', alignItems: 'center', gap: 2, p: 1.5, borderRadius: 2, bgcolor: 'action.hover' }}>
+                  <Typography variant="h5" color="primary" fontWeight={800} sx={{ minWidth: 58 }}>{item.value}</Typography>
+                  <Typography variant="body2" color="text.secondary">{item.label}</Typography>
+                </Box>
+              ))}
+              <Typography variant="caption" color="text.secondary">
+                Public demo uses representative static data and contains no employer code or proprietary information.
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
-                {project.caseStudy.problem}
-              </Typography>
-            </Box>
-            <Box>
-              <Typography variant="overline" color="primary" fontWeight={700} sx={{ lineHeight: 1.6 }}>
-                Approach
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
-                {project.caseStudy.approach}
-              </Typography>
-            </Box>
-            <Box>
-              <Typography variant="overline" color="primary" fontWeight={700} sx={{ lineHeight: 1.6 }}>
-                Outcome
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
-                {project.caseStudy.outcome}
-              </Typography>
-            </Box>
-          </Stack>
-        ) : (
-          <Typography
-            variant="body1"
-            color="text.secondary"
-            sx={{ mb: 3, lineHeight: 1.8, maxWidth: 720 }}
-          >
-            {project.description}
-          </Typography>
-        )}
-
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 1 }}>
-          {project.tech.map((tag) => (
-            <Chip key={tag} label={tag} size="small" variant="outlined" />
-          ))}
-        </Stack>
-        <ProjectActions project={project} />
+            </Stack>
+          </Grid>
+        </Grid>
       </CardContent>
+      <Divider sx={{ mt: 2 }} />
+      <Accordion disableGutters elevation={0} sx={{ '&::before': { display: 'none' } }}>
+        <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />} aria-controls={`${project.title}-details`} id={`${project.title}-summary`} sx={{ px: { xs: 2.5, md: 3 } }}>
+          <Typography fontWeight={700}>Technical details: problem, approach, and outcome</Typography>
+        </AccordionSummary>
+        <AccordionDetails id={`${project.title}-details`} sx={{ px: { xs: 2.5, md: 3 }, pb: 3 }}>
+          <Grid container spacing={3}>
+            {Object.entries(project.caseStudy).map(([label, content]) => (
+              <Grid item xs={12} md={4} key={label}>
+                <Typography variant="overline" color="primary" fontWeight={800}>{label}</Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.75 }}>{content}</Typography>
+              </Grid>
+            ))}
+          </Grid>
+        </AccordionDetails>
+      </Accordion>
     </Card>
   );
 }
@@ -224,10 +235,10 @@ export default function Projects() {
             Portfolio
           </Typography>
           <Typography variant="h3" fontWeight={800}>
-            Featured Projects
+            Selected work and engineering decisions
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560, mx: 'auto', mt: 1 }}>
-            A selection of projects I've designed, built, and shipped.
+            The problems, constraints, and technical choices behind products I have designed and delivered.
           </Typography>
         </Box>
 
